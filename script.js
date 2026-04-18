@@ -1,15 +1,15 @@
-function ligarVM() {
+async function ligarVM() {
     document.getElementById("status").innerText = "Ligando...";
-    
-    setTimeout(() => {
-        document.getElementById("status").innerText = "Ligada";
-    }, 2000);
+
+    await fetch("https://backend-oracle.onrender.com/ligar");
+
+    document.getElementById("status").innerText = "Ligada";
 }
 
-function desligarVM() {
+async function desligarVM() {
     document.getElementById("status").innerText = "Desligando...";
-    
-    setTimeout(() => {
-        document.getElementById("status").innerText = "Desligada";
-    }, 2000);
+
+    await fetch("https://backend-oracle.onrender.com/desligar");
+
+    document.getElementById("status").innerText = "Desligada";
 }
